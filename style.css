@@ -146,16 +146,17 @@
   border-bottom-color: currentColor;
   opacity: 0.85;
 }
-.research-card {
+/* Force research cards into clickable accordion/expandable cards */
+.research-grid .research-card {
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.research-card:hover {
+.research-grid .research-card:hover {
   transform: translateY(-2px);
 }
 
-.expand-hint {
+.research-grid .expand-hint {
   display: inline-block;
   margin-top: 12px;
   font-size: 0.85rem;
@@ -163,43 +164,46 @@
   opacity: 0.7;
 }
 
-.card-details {
-  display: none;
+/* Hidden by default */
+.research-grid .research-card .card-details {
+  display: none !important;
   margin-top: 20px;
   padding-top: 20px;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-/* Expanded full-width state */
-.research-card.expanded {
+/* Shown only when .expanded is toggled by script.js */
+.research-grid .research-card.expanded {
   grid-column: 1 / -1;
   transform: none;
 }
 
-.research-card.expanded .card-details {
-  display: block;
+.research-grid .research-card.expanded .card-details {
+  display: block !important;
 }
 
-.details-layout {
+.research-grid .details-layout {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: minmax(280px, 480px) 1fr;
   gap: 24px;
   align-items: start;
 }
 
-.details-layout img {
+.research-grid .details-layout img {
   width: 100%;
+  max-width: 480px;
+  height: auto;
   border-radius: 6px;
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.details-layout h4 {
+.research-grid .details-layout h4 {
   margin: 0 0 8px;
   font-size: 1.05rem;
 }
 
 @media (max-width: 768px) {
-  .details-layout {
+  .research-grid .details-layout {
     grid-template-columns: 1fr;
   }
 }
